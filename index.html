@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DaFz Control Panel</title>
+    <style>
+        body { background: #0a0a0a; color: #00ff88; font-family: 'Courier New', monospace; padding: 20px; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .panel { width: 100%; max-width: 400px; border: 2px solid #00ff88; padding: 25px; border-radius: 15px; box-shadow: 0 0 20px rgba(0, 255, 136, 0.2); }
+        h1 { font-size: 20px; text-align: center; letter-spacing: 3px; }
+        textarea { width: 100%; height: 120px; background: #111; color: #fff; border: 1px solid #00ff88; border-radius: 8px; padding: 10px; box-sizing: border-box; margin-top: 15px; }
+        button { width: 100%; padding: 15px; margin-top: 20px; background: #00ff88; color: #000; border: none; font-weight: bold; border-radius: 8px; cursor: pointer; text-transform: uppercase; }
+        button:active { transform: scale(0.95); }
+        .version { text-align: center; font-size: 10px; margin-top: 15px; color: #004422; }
+    </style>
+</head>
+<body>
+
+<div class="panel">
+    <h1>DAFZ TERMINAL</h1>
+    <textarea id="msg" placeholder="Write message for DaFz Channel..."></textarea>
+    <button onclick="send()">EXECUTE COMMAND</button>
+    <div class="version">By DaFz | V1</div>
+</div>
+
+<script>
+    async function send() {
+        const url = "https://discord.com/api/webhooks/1467836203176038493/9Io8x2ts7nmSluqYyP0DbEuqwvENATHoKeBo_BqyQrG1K0IMrF6O19Pn-mIJ6DJKWNSx";
+        const content = document.getElementById('msg').value;
+        if (!content) return;
+
+        await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ content: content })
+        });
+        document.getElementById('msg').value = "";
+        alert("Status: Message Sent as DaFz");
+    }
+</script>
+
+</body>
+</html>
